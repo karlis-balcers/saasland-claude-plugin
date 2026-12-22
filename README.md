@@ -1,6 +1,6 @@
 # saasland.io plugin for Claude and OpenAI
 
-Version **4.2.0** adds app source history: `get_app_source` downloads an app's latest (or an older) source ZIP so you can continue work locally after the saasland.io AI builder or another computer changed it, and `list_app_source_versions` shows every saved version with when, from where and its note. `deploy_source_for_review` takes an optional `note` and `baseVersion`; the latest save wins, with a warning when it replaced a newer version. Version 4.1.0 added `get_app_vulnerabilities`: read the Amazon Inspector security issues of your running app and of your newest upload (an upload with a critical issue is not deployed), so your AI agent can update the affected packages. Version 4.0.1 lets players from well-known video platforms (YouTube, Vimeo, X and others) load in apps at once and autoplay when asked. Version 4.0.0 renamed the source tool to `deploy_source_for_review`. It saves source for human review in saasland.io; building and deployment start only when the owner reviews and presses **Publish**. Release the matching workspace server before distributing this package, then refresh client tool discovery and start a new session. The previous tool name is no longer supported.
+Version **5.0.0** uses `prepare_app_redeployment` to save a proposal for human review with the deployed container image. Only the owner can start deployment by pressing **Publish** in saasland.io. Refresh the MCP tool list after updating. Configuration, database, artwork removal, environment, firewall and browser storage changes carry destructive warnings because they can discard draft data or stage irreversible changes.
 
 Build, deploy and manage your [saasland.io](https://saasland.io) apps from Claude Code, Codex or ChatGPT. The same plugin connects your AI client to the saasland.io MCP server at `https://saasland.io/mcp` and adds two skills:
 
@@ -37,13 +37,13 @@ Every change is saved as a draft and waits for you to review it and press **Publ
 | `deploy_source_for_review` | apps:write | Saves the uploaded ZIP as the next version for review |
 | `get_app_source` | apps:read | 15-minute download link for the latest (or an older) source ZIP |
 | `list_app_source_versions` | apps:read | Saved source versions, newest first, with time, origin, note and status |
-| `redeploy_app` | apps:write | Prepares a redeploy of the current image with saved settings |
+| `prepare_app_redeployment` | apps:write | Saves a draft using the deployed container image and saved settings for owner review |
 | `set_app_environment` | apps:write | Adds, replaces or removes write-only environment values |
 | `set_app_firewall` | apps:write | Saves the draft list of outgoing HTTPS destinations |
 | `provision_app_database` | apps:write | Requests managed PostgreSQL; Publish starts it |
 | `set_app_browser_storage` | apps:write | Registers the app's cookie and browser-storage declaration |
 
-Uploads are not counted per day; publishing that builds or restarts an app is limited to 10 per developer per UTC day. Database usage joins the daily hosting charges with no separate approval.
+Uploads are unlimited per day. Each creator can publish up to 10 builds or restarts per UTC day. Pending deployments reserve a place. Failed or cancelled deployments release it. When build servers are busy, your build queues and starts automatically. Database usage joins the daily hosting charges with no separate approval.
 
 ## Static asset delivery
 
