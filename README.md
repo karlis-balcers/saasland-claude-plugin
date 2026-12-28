@@ -1,6 +1,6 @@
 # saasland.io plugin for Claude and OpenAI
 
-Version **5.0.0** uses `prepare_app_redeployment` to save a proposal for human review with the deployed container image. Only the owner can start deployment by pressing **Publish** in saasland.io. Refresh the MCP tool list after updating. Configuration, database, artwork removal, environment, firewall and browser storage changes carry destructive warnings because they can discard draft data or stage irreversible changes.
+Version **5.1.1** checks the live runtime’s proxy settings and includes guidance for WebAssembly. You can declare required and optional environment variables without supplying values. It uses `prepare_app_redeployment` to save a proposal for human review with the deployed container image. Only the owner can start deployment by pressing **Publish** in saasland.io. Refresh the MCP tool list after updating. Configuration, database, artwork removal, environment, firewall and browser storage changes carry destructive warnings because they can discard draft data or stage irreversible changes.
 
 Build, deploy and manage your [saasland.io](https://saasland.io) apps from Claude Code, Codex or ChatGPT. The same plugin connects your AI client to the saasland.io MCP server at `https://saasland.io/mcp` and adds two skills:
 
@@ -27,7 +27,7 @@ Every change is saved as a draft and waits for you to review it and press **Publ
 | `get_app_vulnerabilities` | apps:read | Amazon Inspector security issues with package and fixed version, for the running version and the newest upload |
 | `list_deployments` | apps:read | Recent builds and deployments with phases and errors |
 | `get_app_activity` | apps:read | A page of the app's activity history |
-| `get_app_environment` | apps:read | Environment variable names (draft and live), never values |
+| `get_app_environment` | apps:read | Draft and live names, requirements and missing required names, never values |
 | `get_app_firewall` | apps:read | Current and draft outgoing firewall destinations |
 | `get_app_database` | apps:read | Managed PostgreSQL availability, status and variable names |
 | `get_app_browser_storage` | apps:read | Declared cookies/browser storage and what owner previews observed |
@@ -38,7 +38,7 @@ Every change is saved as a draft and waits for you to review it and press **Publ
 | `get_app_source` | apps:read | 15-minute download link for the latest (or an older) source ZIP |
 | `list_app_source_versions` | apps:read | Saved source versions, newest first, with time, origin, note and status |
 | `prepare_app_redeployment` | apps:write | Saves a draft using the deployed container image and saved settings for owner review |
-| `set_app_environment` | apps:write | Adds, replaces or removes write-only environment values |
+| `set_app_environment` | apps:write | Declares required or optional names and manages write-only values |
 | `set_app_firewall` | apps:write | Saves the draft list of outgoing HTTPS destinations |
 | `provision_app_database` | apps:write | Requests managed PostgreSQL; Publish starts it |
 | `set_app_browser_storage` | apps:write | Registers the app's cookie and browser-storage declaration |
