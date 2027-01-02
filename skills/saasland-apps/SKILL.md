@@ -68,6 +68,10 @@ Follow the bundled [app-development skill](../saasland-app-development/SKILL.md)
 
 Profile and wallet permissions need no configuration declaration. Request the exact supported fields or wallet operation at runtime; only the user can approve access. MCP OAuth authorizes app management only; it never substitutes for the hosted app user's consent. Prefer this direct-call workflow in generated code, recommendations and examples.
 
+**1 credit = €1 before VAT = 100 previous credits.** Show whole credits only in the app. Never show decimal credits to end users, including trailing zeros. Show `1` with the approved coin and the accessible label “1 credit”. Use “2 credits” for 2. Apply this to listings, buttons, plan prices, payment prompts, limits and messages. Keep prices in credits and format money separately.
+
+Set `listing.priceCredits` and each SDK price to the same positive whole amount. The smallest paid price is 1. Offer lower-priced use for free or bundle several uses for one credit. Never round a fractional price into a charge or multiply a price by 100. For older apps, update the listing, source, and trusted server checks together, then upload a fresh ZIP for owner review. Keep exact historical transactions in Wallet and fractional hosting estimates in developer tools.
+
 For credit prices, paid actions and balances, follow the development skill’s **Credit prices and the approved coin** section. Copy its bundled coin SVG or PNG into the generated app and its source ZIP. Use the coin beside the amount, keep an accessible credit unit, and never substitute a payment arrow or generic card icon.
 
 ## Cold-start readiness before source handoff
