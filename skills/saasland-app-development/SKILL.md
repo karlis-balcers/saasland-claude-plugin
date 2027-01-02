@@ -72,6 +72,12 @@ Local HTTP tests do not provide platform sign-in, SDK endpoints or real payment 
 
 ## Credit prices and the approved coin
 
+**1 credit = €1 before VAT = 100 previous credits.** Show whole credits only in the app. Never show decimal credits to end users, including trailing zeros. Show `1` with the approved coin and the accessible label “1 credit”. Use “2 credits” for 2. Apply this to listings, buttons, plan prices, payment prompts, limits and messages. Keep prices in credits and format money separately.
+
+Use positive whole credits for paid actions, subscriptions, recurring charges and limits, including listings. The smallest paid price is 1. An old price of 100 becomes 1. Offer lower-priced use for free or bundle multiple uses under a single approved payment. Never submit fractional prices or multiply by 100. Free use needs no payment request. Balance-check thresholds can be zero. Reject fractional input before rendering or requesting a price. Never round it into a valid charge. For an older fractional record, link to the exact details in the platform Wallet. Preserve the recorded amount and the existing subscription terms. Developer hosting estimates may use fractions.
+
+For an existing app, update the listing, source, SDK calls and trusted header checks together. Upload a fresh ZIP for the owner to review and publish. A settings-only redeployment of a legacy build cannot enable new paid requests.
+
 Every visible credit price, balance, limit, payment button and refund amount uses the approved saasland.io two-coin logo beside the number. Black, white and colorful variants are all acceptable; choose a readable color for the surface. Do not replace the coin with the word “credits”, a credit-card icon, emoji, generic coin or arrow. An Answer action costing one credit should read visually as **Answer · [coin] 1**, with no navigation arrow. Reserve new-tab arrows for actual new-tab links. Keep the unit “credit”/“credits” available to screen readers and in explanatory prose; EUR prices and supplier earnings are money, not credits.
 
 The plugin and skills-only package include these approved assets next to this skill. Copy the chosen file into the app's own static assets and include it in the source ZIP; do not depend on the platform repository or a runtime hotlink:
@@ -473,7 +479,7 @@ Use the platform subscription API when available. In a user click handler:
 
 ```js
 const subscription = await saasland.wallet.subscribe({
-  credits: 70, period: 'weekly', // weekly | monthly | annual
+  credits: 1, period: 'weekly', // weekly | monthly | annual
   cancellation: 'proportional', // or full_period; required
   productName: 'Editor Pro', purpose: 'Use the paid editor', description: 'Weekly editor access',
   idempotencyKey: enrollment.id, // persist for this enrollment's retries
@@ -488,7 +494,7 @@ await fetch('/paid-operation', {
 
 Approval holds the first period's exact credits. At period end the platform consumes the elapsed usage and records a compensation source for the original supplier under that period's economic policy, then holds the next period's credits if available and the approved app/user policy still permits renewal. No advice call is needed. Insufficient credits end access without debt or automatic resumption after a top-up. Periods follow the approval's UTC anniversary, with calendar month/year clamping and leap-day restoration. Whole missed renewal periods are never charged retroactively.
 
-`full_period` cancellation stops renewal and leaves access active until the prepaid period ends. `proportional` cancellation ends access immediately and releases unused credits; earned credits remain held until the original period end. Earned cost is the elapsed fraction of the period, rounded down to whole credits. Users cancel in Wallet and retain permanent subscription history with subscribed/cancelled timestamps and validity end.
+`full_period` cancellation stops renewal and leaves access active until the prepaid period ends. `proportional` cancellation ends access immediately and releases unused credits; earned credits remain held until the original period end. The platform accounts for the elapsed portion to the last complete hundredth of a credit. Leave that calculation to the platform. Users cancel in Wallet and retain permanent subscription history with subscribed/cancelled timestamps and validity end.
 
 Browser calls return only `{id, active}`; cancellation details and user balances stay private. Reusing an enrollment key returns the same subscription even after cancellation; changed terms with the same key fail. A new enrollment needs a new key and fresh user consent. Subscriptions have their own period holds, not the one-time 24-hour expiry.
 
